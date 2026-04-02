@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700" rel="stylesheet" type="text/css">
+  <title>AudioMoG</title>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(rgba(255, 255, 255, 0.0), rgba(255, 255, 255, 0.5)), url('background.png') no-repeat center center fixed; /* 设置背景图和渐变 */
+      background-size: cover; /* 使背景图覆盖整个页面 */
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      color: #2166ac;
+      text-align: center;
+      font-size: 2.2em;
+      margin-bottom: 0.5em;
+    }
+    h2 {
+      color: #4d4d4d; /* 深灰色 */
+      text-align: center;
+      margin-top: 2em;
+    }
+    p {
+      color: #4d4d4d; /* 深灰色文字 */
+      text-align: center;
+      font-size: 1.5em; /* 放大文字 */
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      padding-left: 12%; /* 根据需要调整百分比 */
+      padding-right: 12%; /* 根据需要调整百分比 */
+    }
+    .abstract-text {
+      margin-left: 20px;
+      margin-right: 20px;
+      text-align: justify;
+    }
+    .corner-image {
+      position: absolute;
+      top: 0px; /* 根据需要调整位置 */
+      left: 0px; /* 根据需要调整位置 */
+      width: 200px; /* 根据需要调整大小 */
+      height: auto;
+    }
+    .pdf-image {
+      display: block;
+      margin: 40px auto;
+      width: 73%; /* 根据需要调整宽度 */
+    }
+    .container {
+      width: 80%;
+      margin: auto;
+      background-color: rgba(255, 255, 255, 0.7); /* 浅灰色带透明度 */
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0);
+    }
+    h1 {
+      color: #2166ac;
+      text-align: center;
+      font-size: 2.2em;
+      margin-bottom: 0.5em;
+    }
+    h2 {
+      color: #4d4d4d;
+      text-align: center;
+      margin-top: 2em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+      vertical-align: middle;
+      background-color: rgba(255, 255, 255, 0); /* 浅灰色带透明度 */
+      color: #4d4d4d;
+    }
+    audio {
+      width: 90%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header role="banner">
+      <h1>VaryV2A: Guiding Video-to-Audio Generation via</h1>
+      <h1>Visual Variation Modeling</h1>
+      <p>Anonymous Authors</p>
+    </header>
+    <!-- <img src="DALL·E 2024-05-26 18.41.33 - A cute cat wearing AirPods in an ancient Chinese style, with the AirPods positioned on its ears, which are on top of its head. The cat has its eyes cl.webp" alt="Corner Image" class="corner-image"> -->
+    <section>
+      <h2 id="abstract">
+        <font color="000000">Abstract</font>
+      </h2>
+      <p class="abstract-text">
+        <font color="000000">Video-to-audio (V2A) generation concurrently requires semantic consistency and temporal alignment between the silent video input and the audio target.
+Hence, recent approaches have enhanced the latent diffusion model conditioned on contrastive language-image pre-training (CLIP) embeddings with auxiliary condition signals, e.g., audio structural information, contrastive audio-visual pre-training (CAVP), or reasoned text information. 
+However, they usually require additional networks for feature prediction or depend on extra large-scale pretrained models for reasoning.
+In this work, considering V2A naturally degrades to image-to-audio generation without visual variation information, we design VaryV2A, where we comprehensively investigate the correspondence between visual variation and the audio target across feature representation, diffusion model training, and guidance method.
+At representation level, we compare the variation at both the video frame level and the CLIP embedding level, analyzing their relationship with the audio target, respectively.
+In model training, given the same dimensionality as the raw information, the variation information can be naturally integrated as a complementary condition without additional fusion module.
+Furthermore, we introduce a hierarchically continual learning strategy from abstract to detailed representation, optimizing V2A by progressively capturing the guidance of textual semantics, visual content, and visual variation cues.
+During inference, we design a variation-aware annealed guidance scheme, where the variation information is emphasized at early sampling steps to enhance temporal alignment and gradually annealed to balance semantic fidelity, aligning with the coarse-to-fine sampling nature of diffusion models.
+Experiments on benchmark datasets VGGSound and AudioSet show that frame-level variations are particularly complementary to standard CLIP embeddings and outperform additionally trained CAVP feature, yielding consistent improvement on both temporal and semantic alignment. </font>
+      </p>
+      <img src="V2A_1.png" alt="PDF Image" class="pdf-image">
+      <img src="diff_1.png" alt="PDF Image" class="pdf-image">
+      <!-- <img src="method.png" alt="PDF Image" class="pdf-image"> 
+      <img src="123_transparent.png" alt="PDF Image" class="pdf-image">
+      <img src="metrics.png" alt="PDF Image" class="pdf-image"> -->
+    </section>
+    <main role="main">
+      <section>
+        <h2>Examples of generated audios in VGGSound</h2>
+        <table>
+          <thead>
+            <tr>
+              <th width="25%">Video (GT)</th>
+              <th width="25%">Ours (VaryV2A)</th>
+              <th width="25%">Diff-Foley</th>
+              <th width="25%">Foley-Crafter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><video controls width="100%"><source src="demo_v2a/Video/__2MwJ2uHu0_000004.mp4" type="video/mp4">Your browser does not support the video element.</video></td>
+              <td><audio controls><source src="demo_v2a/VaryV2A/__2MwJ2uHu0_000004.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Diff-foley/__2MwJ2uHu0_000004.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Foley-crafter/__2MwJ2uHu0_000004.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+            </tr>
+            <tr>
+              <td><video controls width="100%"><source src="demo_v2a/Video/__uEjp7_UDw_000100.mp4" type="video/mp4">Your browser does not support the video element.</video></td>
+              <td><audio controls><source src="demo_v2a/VaryV2A/__uEjp7_UDw_000100.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Diff-foley/__uEjp7_UDw_000100.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Foley-crafter/__uEjp7_UDw_000100.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+            </tr>
+            <tr>
+              <td><video controls width="100%"><source src="demo_v2a/Video/_-2TnOBpZqw_000070.mp4" type="video/mp4">Your browser does not support the video element.</video></td>
+              <td><audio controls><source src="demo_v2a/VaryV2A/_-2TnOBpZqw_000070.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Diff-foley/_-2TnOBpZqw_000070.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Foley-crafter/_-2TnOBpZqw_000070.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+            </tr>
+            <tr>
+              <td><video controls width="100%"><source src="demo_v2a/Video/_3t8P1eqyvo_000030.mp4" type="video/mp4">Your browser does not support the video element.</video></td>
+              <td><audio controls><source src="demo_v2a/VaryV2A/_3t8P1eqyvo_000030.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Diff-foley/_3t8P1eqyvo_000030.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Foley-crafter/_3t8P1eqyvo_000030.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+            </tr>
+            <tr>
+              <td><video controls width="100%"><source src="demo_v2a/Video/_AUtYTaYMrE_000100.mp4" type="video/mp4">Your browser does not support the video element.</video></td>
+              <td><audio controls><source src="demo_v2a/VaryV2A/_AUtYTaYMrE_000100.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Diff-foley/_AUtYTaYMrE_000100.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Foley-crafter/_AUtYTaYMrE_000100.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+            </tr>
+            <tr>
+              <td><video controls width="100%"><source src="demo_v2a/Video/_bCTc6OBaM0_000208.mp4" type="video/mp4">Your browser does not support the video element.</video></td>
+              <td><audio controls><source src="demo_v2a/VaryV2A/_bCTc6OBaM0_000208.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Diff-foley/_bCTc6OBaM0_000208.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Foley-crafter/_bCTc6OBaM0_000208.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+            </tr>
+            <tr>
+              <td><video controls width="100%"><source src="demo_v2a/Video/_DGLk4D-leg_000018.mp4" type="video/mp4">Your browser does not support the video element.</video></td>
+              <td><audio controls><source src="demo_v2a/VaryV2A/_DGLk4D-leg_000018.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Diff-foley/_DGLk4D-leg_000018.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Foley-crafter/_DGLk4D-leg_000018.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+            </tr>
+            <tr>
+              <td><video controls width="100%"><source src="demo_v2a/Video/_J1bIBIxGEc_000222.mp4" type="video/mp4">Your browser does not support the video element.</video></td>
+              <td><audio controls><source src="demo_v2a/VaryV2A/_J1bIBIxGEc_000222.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Diff-foley/_J1bIBIxGEc_000222.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+              <td><audio controls><source src="demo_v2a/Foley-crafter/_J1bIBIxGEc_000222.wav" type="audio/wav">Your browser does not support the audio element.</audio></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>
